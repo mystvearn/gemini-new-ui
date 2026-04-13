@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand Colors from Guidelines:
+     Blue: #155DFC (Primary)
+     Green: #1DA871 (Success/Accent)
+     Yellow: #FFD971 (Warning)
+     Orange: #FC6D3B (Destructive/Urgent)
+     Black: #1A1A1A (Foreground)
+     Gradient: #155DFC to #15C6FC
+  */
+  --background: #F7F9FC;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A1A;
+  --primary: #155DFC;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0F4F8;
+  --secondary-foreground: #1A1A1A;
+  --muted: #F0F4F8;
+  --muted-foreground: #5F6B7A;
+  --accent: #1DA871;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FC6D3B;
+  --destructive-foreground: #FFFFFF;
+  --border: #E1E6ED;
+  --input: #E1E6ED;
+  --ring: #155DFC;
+  --chart-1: #155DFC;
+  --chart-2: #1DA871;
+  --chart-3: #FFD971;
+  --chart-4: #FC6D3B;
+  --chart-5: #15C6FC;
+  /* Apple HIG: 12px radius for large elements, 8px for medium, 6px for small */
+  --radius: 12px;
+  --sidebar: #1A1A1A;
+  --sidebar-foreground: #F7F9FC;
+  --sidebar-primary: #155DFC;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #2D2D2D;
+  --sidebar-accent-foreground: #F7F9FC;
+  --sidebar-border: #2D2D2D;
+  --sidebar-ring: #155DFC;
+  --success: #1DA871;
+  --success-foreground: #FFFFFF;
+  --warning: #FFD971;
+  --warning-foreground: #1A1A1A;
+}
+
+.dark {
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+  --card: #1E293B;
+  --card-foreground: #F8FAFC;
+  --popover: #1E293B;
+  --popover-foreground: #F8FAFC;
+  --primary: #3B82F6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #334155;
+  --secondary-foreground: #F8FAFC;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+  --accent: #22C55E;
+  --accent-foreground: #FFFFFF;
+  --destructive: #F97316;
+  --destructive-foreground: #FFFFFF;
+  --border: #334155;
+  --input: #334155;
+  --ring: #3B82F6;
+  --chart-1: #3B82F6;
+  --chart-2: #22C55E;
+  --chart-3: #FBBF24;
+  --chart-4: #F97316;
+  --chart-5: #22D3EE;
+  --sidebar: #0F172A;
+  --sidebar-foreground: #F8FAFC;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #F8FAFC;
+  --sidebar-border: #334155;
+  --sidebar-ring: #3B82F6;
+  --success: #22C55E;
+  --success-foreground: #FFFFFF;
+  --warning: #FBBF24;
+  --warning-foreground: #1A1A1A;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  /* Apple HIG radius: 6px small, 8px medium, 12px large, 16px extra large */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    /* Apple-style font rendering for sharp, crisp text */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    /* Apple HIG: 17px base font size for readability */
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  
+  /* Apple HIG Typography Scale */
+  h1 {
+    @apply text-[34px] font-bold leading-[1.2] tracking-[-0.02em];
+  }
+  
+  h2 {
+    @apply text-[22px] font-semibold leading-[1.3] tracking-[-0.015em];
+  }
+  
+  h3 {
+    @apply text-[17px] font-semibold leading-[1.4] tracking-[-0.01em];
+  }
+  
+  /* Ensure crisp text at all sizes */
+  p, span, div, button, input, select, textarea {
+    text-rendering: optimizeLegibility;
+  }
+}
